@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>PLAN.ES</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { margin:0; background:#14141F; font-family:'Courier New',monospace;
+           display:flex; align-items:center; justify-content:center;
+           height:100vh; flex-direction:column; gap:16px; }
+    p { color:rgba(232,232,245,0.55); font-size:14px; text-align:center; margin:0; }
+    a { display:inline-block; background:#0EA5A0; color:#fff; text-decoration:none;
+        font-weight:700; font-size:14px; padding:12px 28px; border-radius:50px; }
+    .logo { font-size:32px; font-weight:900; letter-spacing:-2px; color:#E8E8F5; }
+    .dot { color:#0EA5A0; }
+  </style>
+</head>
+<body>
+  <div class="logo">PLAN<span class="dot">.ES</span></div>
+  <p>Abriendo el plan en la app…</p>
+  <a id="store" href="https://play.google.com/store/apps/details?id=com.nugame.gotoapp" style="display:none">
+    Descargar PLAN.ES
+  </a>
+  <script>
+    var id = new URLSearchParams(window.location.search).get('id');
+    if (id) window.location = 'goto://plan?id=' + id;
+    setTimeout(function() {
+      document.querySelector('p').textContent = '¿No tienes la app instalada?';
+      document.getElementById('store').style.display = 'inline-block';
+    }, 2000);
+  </script>
+</body>
+</html>
